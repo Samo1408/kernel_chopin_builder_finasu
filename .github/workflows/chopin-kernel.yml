@@ -41,7 +41,7 @@ permissions:
 
 env:
   KERNEL_REPO: https://github.com/Samo1408/m32kernelbaka
-  KERNEL_REF: ${{ inputs.kernel_ref || '2e4661646a635ef03ad6786ac892c6aa3eff168e' }}
+  KERNEL_REF: ${{ inputs.kernel_ref || 'bb3bb0d71fce7a299fcbc89b7258f8741cd9d251' }}
   KERNEL_DIR: ${{ github.workspace }}/kernel
   NOMOUNT_REF: ${{ inputs.nomount_ref || 'v2.3.1' }}
   MANAGER: finasu
