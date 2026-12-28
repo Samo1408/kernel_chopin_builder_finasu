@@ -71,8 +71,8 @@ permissions:
   contents: write
 
 env:
-  KERNEL_REPO: https://github.com/Hwhmi/kernel_xiaomi_mt6891chopin
-  KERNEL_REF: ${{ inputs.kernel_ref || '2e4661646a635ef03ad6786ac892c6aa3eff168e' }}
+  KERNEL_REPO: https://github.com/Samo1408/KernelM32
+  KERNEL_REF: ${{ inputs.kernel_ref || 'staging-new' }}
   KERNEL_DIR: ${{ github.workspace }}/kernel
   NOMOUNT_REF: ${{ inputs.nomount_ref || 'v2.3.1' }}
   REKERNEL_REF: ${{ inputs.rekernel_ref || '11.7' }}
@@ -234,7 +234,7 @@ jobs:
         shell: bash
         working-directory: kernel
         env:
-          DEVICE: chopin
+          DEVICE: m32
           MANAGER: finasu
           SUSFS: ${{ inputs.susfs }}
           DROIDSPACES: ${{ inputs.droidspaces }}
@@ -255,7 +255,7 @@ jobs:
         working-directory: kernel
         run: |
           {
-            echo '### chopin / finasu / susfs=${{ inputs.susfs }} / ${{ inputs.integrations }}'
+            echo '### m32 / finasu / susfs=${{ inputs.susfs }} / ${{ inputs.integrations }}'
             echo '```'
             grep -E '^CONFIG_(REKERNEL|KALLSYMS|KALLSYMS_ALL|DEBUG_KERNEL|IKCONFIG|IKCONFIG_PROC|FREEZER|CGROUP_FREEZER|KSU|KSU_SUSFS|KSU_SUSFS_INLINE_HOOK|KSU_HOOK_TRACEPOINT|KSU_TAMPER_SYSCALL_TABLE|KPM|NOMOUNT|NETFILTER|NF_TABLES|BRIDGE_NETFILTER|NF_CONNTRACK|IP6_NF_NAT|KEYS|LOCALVERSION)' \
               "$RUNNER_TEMP/kernel-out/.config" || true
@@ -285,7 +285,7 @@ jobs:
         shell: bash
         working-directory: kernel
         env:
-          DEVICE: chopin
+          DEVICE: m32
           MANAGER: finasu
           INTEGRATIONS: ${{ inputs.integrations }}
         run: |
@@ -322,7 +322,7 @@ jobs:
           for kpm in .kpatch-next/*.kpm; do
             [[ -f "$kpm" ]] && cp "$kpm" "$out/features/"
           done
-          zip="$out/features/chopin-AnyKernel3-${{ inputs.integrations }}.zip"
+          zip="$out/features/m32-AnyKernel3-${{ inputs.integrations }}.zip"
           [[ -f "$zip" ]] || { printf 'missing staged zip: %s\n' "$zip" >&2; exit 1; }
           bash scripts/write-checksums.sh "$out/features/checksums.txt" "$zip"
           ls -l "$out/features"
@@ -330,11 +330,11 @@ jobs:
       - name: Upload AnyKernel3 zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chopin-AnyKernel3-${{ inputs.integrations }}
+          name: m32-AnyKernel3-${{ inputs.integrations }}
           if-no-files-found: error
           retention-days: 30
           path: |
-            ${{ runner.temp }}/kernel-out/features/chopin-AnyKernel3-${{ inputs.integrations }}.zip
+            ${{ runner.temp }}/kernel-out/features/m32-AnyKernel3-${{ inputs.integrations }}.zip
             ${{ runner.temp }}/kernel-out/features/checksums.txt
             ${{ runner.temp }}/manager-apk/finasu/**/*.apk
 
@@ -345,7 +345,7 @@ jobs:
           tag_name: latest-ak3
           name: Latest AnyKernel3 build
           body: |
-            device: chopin
+            device: m32
             manager: finasu
             manager_build: ${{ env.MANAGER_CI_BUILD_NUMBER }}
             manager_commit: ${{ env.MANAGER_CI_COMMIT }}
@@ -355,7 +355,7 @@ jobs:
             source: ${{ env.KERNEL_REPO }}@${{ env.KERNEL_REF }}
             sha: ${{ github.sha }}
           files: |
-            ${{ runner.temp }}/kernel-out/features/chopin-AnyKernel3-${{ inputs.integrations }}.zip
+            ${{ runner.temp }}/kernel-out/features/m32-AnyKernel3-${{ inputs.integrations }}.zip
             ${{ runner.temp }}/kernel-out/features/checksums.txt
 
       - name: Collect build logs
@@ -382,7 +382,7 @@ jobs:
             echo
             echo '| field | value |'
             echo '| --- | --- |'
-            echo '| device | chopin |'
+            echo '| device | m32 |'
             echo '| manager | finasu |'
             echo '| susfs | ${{ inputs.susfs }} |'
             echo '| integrations | ${{ inputs.integrations }} |'
@@ -419,7 +419,7 @@ jobs:
             echo
             echo '| field | value |'
             echo '| --- | --- |'
-            echo '| device | chopin |'
+            echo '| device | m32 |'
             echo '| manager | finasu |'
             echo '| susfs | ${{ inputs.susfs }} |'
             echo '| integrations | ${{ inputs.integrations }} |'
@@ -458,7 +458,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chopin-finasu-${{ inputs.integrations }}-failure-diagnostics
+          name: m32-finasu-${{ inputs.integrations }}-failure-diagnostics
           if-no-files-found: ignore
           retention-days: 14
           path: |
