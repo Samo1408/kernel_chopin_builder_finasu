@@ -85,7 +85,7 @@ fi
 if [[ -n "${KSU_EXPECTED_HASH:-}" ]]; then
     kmake+=("KSU_EXPECTED_HASH=$KSU_EXPECTED_HASH")
 fi
-"${kmake[@]}" "${device}_defconfig"
+"${kmake[@]}" "rsuntk_defconfig"
 # Merge every requested feature fragment in one pass.
 fragments=()
 if [[ "$droidspaces" == true ]]; then
