@@ -71,8 +71,8 @@ permissions:
   contents: write
 
 env:
-  KERNEL_REPO: https://github.com/Samo1408/KernelM32
-  KERNEL_REF: ${{ inputs.kernel_ref || 'vdso-upstream'}}
+  KERNEL_REPO: https://github.com/aartzz/android_kernel_samsung_m32
+  KERNEL_REF: ${{ inputs.kernel_ref || 'main'}}
   KERNEL_DIR: ${{ github.workspace }}/kernel
   NOMOUNT_REF: ${{ inputs.nomount_ref || 'v2.3.1' }}
   REKERNEL_REF: ${{ inputs.rekernel_ref || '11.7' }}
