@@ -48,7 +48,7 @@ localversion=${LOCALVERSION:-}
 # suffix (e.g. "weak" produces -weakweak). Drop it after reading.
 unset LOCALVERSION
 case "$device" in
-    chopin) ;;
+    m32) ;;
     *) printf 'Unsupported device: %s\n' "$device" >&2; exit 2 ;;
 esac
 case "$manager" in
@@ -57,8 +57,8 @@ case "$manager" in
 esac
 
 cd "$(dirname "$0")/.."
-# Fail early if the source tree does not provide the Chopin defconfig.
-if [[ ! -f "arch/arm64/configs/${device}_defconfig" ]]; then
+# Fail early if the source tree does not provide the M32 defconfig.
+if [[ ! -f "arch/arm64/configs/rsuntk_defconfig" ]]; then
     printf 'Source tree has no %s_defconfig\n' "$device" >&2
     exit 2
 fi
@@ -99,7 +99,7 @@ fi
 if [[ -n "${KSU_EXPECTED_HASH:-}" ]]; then
     kmake+=("KSU_EXPECTED_HASH=$KSU_EXPECTED_HASH")
 fi
-"${kmake[@]}" "${device}_defconfig"
+"${kmake[@]}" "rsuntk_defconfig"
 
 # Collect every fragment first, then merge them in a single pass so the
 # tree is compiled exactly once no matter how many features are enabled.
