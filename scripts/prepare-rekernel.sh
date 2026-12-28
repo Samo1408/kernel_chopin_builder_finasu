@@ -54,7 +54,7 @@ post_fixups() {
     # patches.sh only touches arch/arm64/configs/defconfig, which this tree
     # never builds. Mirror the switch into the Chopin defconfig so the board
     # build actually carries CONFIG_REKERNEL=y.
-    local cfg=arch/arm64/configs/chopin_defconfig
+    local cfg=arch/arm64/configs/rsuntk_defconfig
     if [[ -f "$cfg" ]] && ! grep -q '^CONFIG_REKERNEL=y' "$cfg"; then
         printf '\nCONFIG_REKERNEL=y\nCONFIG_REKERNEL_NETWORK=n\n' >> "$cfg"
         printf 'enabled CONFIG_REKERNEL in %s\n' "$cfg"
@@ -115,7 +115,7 @@ verify_patch() {
     check "signal hook installed"    kernel/signal.c              'rekernel_report(SIGNAL'
     check "jobctl.h included"        drivers/rekernel/rekernel.h  'linux/sched/jobctl.h'
     check "TF_UPDATE_TXN defined"    drivers/android/binder_internal.h 'define TF_UPDATE_TXN'
-    check "chopin defconfig"         arch/arm64/configs/chopin_defconfig 'CONFIG_REKERNEL=y'
+    check "chopin defconfig"         arch/arm64/configs/rsuntk_defconfig 'CONFIG_REKERNEL=y'
 
     expect_eq "signal.c insert count" "$(grep -c 'rekernel_report(SIGNAL' kernel/signal.c)" 1
     expect_eq "binder.c hook count"   "$(grep -c 'rekernel_binder_transaction(reply, t, target_node, tr);' drivers/android/binder.c)" 1
