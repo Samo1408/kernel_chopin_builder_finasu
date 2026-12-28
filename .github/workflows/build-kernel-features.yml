@@ -71,8 +71,8 @@ permissions:
   contents: write
 
 env:
-  KERNEL_REPO: https://github.com/Hwhmi/kernel_xiaomi_mt6891chopin
-  KERNEL_REF: ${{ inputs.kernel_ref || '2e4661646a635ef03ad6786ac892c6aa3eff168e' }}
+  KERNEL_REPO: https://github.com/Samo1408/KernelM32
+  KERNEL_REF: ${{ inputs.kernel_ref || 'staging-new'}}
   KERNEL_DIR: ${{ github.workspace }}/kernel
   NOMOUNT_REF: ${{ inputs.nomount_ref || 'v2.3.1' }}
   REKERNEL_REF: ${{ inputs.rekernel_ref || '11.7' }}
@@ -225,7 +225,7 @@ jobs:
         shell: bash
         working-directory: kernel
         env:
-          DEVICE: chopin
+          DEVICE: m32
           MANAGER: bakasu
           SUSFS: ${{ inputs.susfs }}
           DROIDSPACES: ${{ inputs.droidspaces }}
@@ -276,7 +276,7 @@ jobs:
         shell: bash
         working-directory: kernel
         env:
-          DEVICE: chopin
+          DEVICE: m32
           MANAGER: bakasu
           INTEGRATIONS: ${{ inputs.integrations }}
         run: |
@@ -336,7 +336,7 @@ jobs:
           tag_name: latest-ak3
           name: Latest AnyKernel3 build
           body: |
-            device: chopin
+            device: m32
             manager: bakasu
             manager_build: ${{ env.MANAGER_CI_BUILD_NUMBER }}
             manager_commit: ${{ env.MANAGER_CI_COMMIT }}
@@ -373,7 +373,7 @@ jobs:
             echo
             echo '| field | value |'
             echo '| --- | --- |'
-            echo '| device | chopin |'
+            echo '| device | m32 |'
             echo '| manager | bakasu |'
             echo '| susfs | ${{ inputs.susfs }} |'
             echo '| integrations | ${{ inputs.integrations }} |'
@@ -410,7 +410,7 @@ jobs:
             echo
             echo '| field | value |'
             echo '| --- | --- |'
-            echo '| device | chopin |'
+            echo '| device | m32 |'
             echo '| manager | bakasu |'
             echo '| susfs | ${{ inputs.susfs }} |'
             echo '| integrations | ${{ inputs.integrations }} |'
