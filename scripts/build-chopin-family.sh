@@ -35,7 +35,7 @@ device=$1
 manager=$2
 output=$(realpath -m "$3")
 case "$device" in
-    chopin) ;;
+    m32) ;;
     *) printf 'Unsupported device: %s\n' "$device" >&2; exit 2 ;;
 esac
 case "$manager" in
@@ -44,8 +44,8 @@ case "$manager" in
 esac
 
 cd "$(dirname "$0")/.."
-# Fail early if the source tree does not provide the Chopin defconfig.
-if [[ ! -f "arch/arm64/configs/${device}_defconfig" ]]; then
+# Fail early if the source tree does not provide the M32 defconfig.
+if [[ ! -f "arch/arm64/configs/rsuntk_defconfig" ]]; then
     printf 'Source tree has no %s_defconfig\n' "$device" >&2
     exit 2
 fi
