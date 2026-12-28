@@ -72,7 +72,7 @@ permissions:
 
 env:
   KERNEL_REPO: https://github.com/Samo1408/KernelM32
-  KERNEL_REF: ${{ inputs.kernel_ref || 'staging-new'}}
+  KERNEL_REF: ${{ inputs.kernel_ref || 'vdso-upstream'}}
   KERNEL_DIR: ${{ github.workspace }}/kernel
   NOMOUNT_REF: ${{ inputs.nomount_ref || 'v2.3.1' }}
   REKERNEL_REF: ${{ inputs.rekernel_ref || '11.7' }}
