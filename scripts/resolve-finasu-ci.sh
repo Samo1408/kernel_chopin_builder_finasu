@@ -164,7 +164,7 @@ sha256=$(sha256sum "$destination" | awk '{print $1}')
 cat > "$env_file" <<EOF
 MANAGER_CI_PROVIDER=github
 MANAGER_CI_REPO=LyraVoid/FinaSU
-MANAGER_CI_BRANCH=master
+MANAGER_CI_BRANCH=dev
 MANAGER_CI_WORKFLOW=Build Manager
 MANAGER_CI_RUN_ID=$run_id
 MANAGER_CI_RUN_NUMBER=$run_number
